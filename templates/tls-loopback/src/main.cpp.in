@@ -1,0 +1,47 @@
+import std;
+import mcpplibs.mwrap.boringssl;
+
+namespace bm = mcpplibs::mwrap::boringssl::macros;
+
+int main() {
+    // 1. XChaCha20-Poly1305 AEAD round-trip
+    std::array<std::uint8_t, 32> key{};
+    std::array<std::uint8_t, 24> nonce{};
+    if (!RAND_bytes(key.data(), key.size()) || !RAND_bytes(nonce.data(), nonce.size())) {
+        std::println(stderr, "RAND_bytes failed");
+        return 1;
+    }
+    EVP_AEAD_CTX aead{};
+    if (!EVP_AEAD_CTX_init(&aead, EVP_aead_xchacha20_poly1305(), key.data(), key.size(),
+                           bm::EVP_AEAD_DEFAULT_TAG_LENGTH, nullptr)) {
+        return 2;
+    }
+    const std::string_view pt = "BoringSSL C++23 module demo";
+    std::array<std::uint8_t, 128> ct{};
+    std::array<std::uint8_t, 128> dec{};
+    std::size_t ct_len = 0, dec_len = 0;
+    const bool aead_ok =
+        EVP_AEAD_CTX_seal(&aead, ct.data(), &ct_len, ct.size(), nonce.data(), nonce.size(),
+                          reinterpret_cast<const std::uint8_t*>(pt.data()), pt.size(), nullptr, 0) == 1 &&
+        EVP_AEAD_CTX_open(&aead, dec.data(), &dec_len, dec.size(), nonce.data(), nonce.size(),
+                          ct.data(), ct_len, nullptr, 0) == 1 &&
+        std::string_view(reinterpret_cast<const char*>(dec.data()), dec_len) == pt;
+    EVP_AEAD_CTX_cleanup(&aead);
+    if (!aead_ok) return 3;
+
+    // 2. Post-quantum ML-KEM-768 round-trip
+    std::array<std::uint8_t, bm::MLKEM768_PUBLIC_KEY_BYTES> encoded_pub{};
+    MLKEM768_private_key priv{};
+    MLKEM768_generate_key(encoded_pub.data(), nullptr, &priv);
+    CBS cbs{};
+    CBS_init(&cbs, encoded_pub.data(), encoded_pub.size());
+    MLKEM768_public_key pub{};
+    if (!MLKEM768_parse_public_key(&pub, &cbs)) return 4;
+    std::array<std::uint8_t, bm::MLKEM768_CIPHERTEXT_BYTES> kem_ct{};
+    std::array<std::uint8_t, bm::MLKEM_SHARED_SECRET_BYTES> ss1{}, ss2{};
+    MLKEM768_encap(kem_ct.data(), ss1.data(), &pub);
+    if (!MLKEM768_decap(ss2.data(), kem_ct.data(), kem_ct.size(), &priv) || ss1 != ss2) return 5;
+
+    std::println("BoringSSL C++23 module ok: XChaCha20-Poly1305 + ML-KEM-768 verified");
+    return 0;
+}

@@ -1,0 +1,9 @@
+{
+  "upstream": "https://github.com/google/boringssl",
+  "version": "0.20261105.0",
+  "tarball_sha256": "2df2b287f3406a3d2f7f51dccb82cffbddf6cf981811e8edcfffe8fbf02c3ac4",
+  "files": {
+    "upstream/boringssl/LICENSE": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f",
+    "upstream/boringssl/README.md": "ab4da8ddc829e75deee6cc96c2512ff39a9a998dc7b7569c765b56063ff6c0a0"
+  }
+}
