@@ -1,7 +1,7 @@
 import std;
-import mcpplibs.mwrap.boringssl;
+import farnaherry.mwrap.boringssl;
 
-namespace bm = mcpplibs::mwrap::boringssl::macros;
+namespace bm = farnaherry::mwrap::boringssl::macros;
 
 int main() {
     // 1. XChaCha20-Poly1305 AEAD round-trip

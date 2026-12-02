@@ -1,9 +1,9 @@
 # Module wrapper; upstream API preserved. Policy: mcpp-index/docs/mwrap.md.
 [package]
-namespace   = "mcpplibs.mwrap"
+namespace   = "farnaherry.mwrap"
 name        = "boringssl"
 version     = "0.20261105.0"
-description = "BoringSSL 0.20261105.0 C++23 modules for mcpp (import mcpplibs.mwrap.boringssl;): libcrypto and libssl (TLS 1.3, uTLS/GREASE/ALPS, QUIC-TLS, AEAD, X25519/Ed25519, ML-KEM-768) over compat.boringssl"
+description = "BoringSSL 0.20261105.0 C++23 modules for mcpp (import farnaherry.mwrap.boringssl;): libcrypto and libssl (TLS 1.3, uTLS/GREASE/ALPS, QUIC-TLS, AEAD, X25519/Ed25519, ML-KEM-768) over compat.boringssl"
 license     = "Apache-2.0"
 authors     = ["mcpp-community"]
 repo        = "https://github.com/FarnaHerry/boringssl-m"

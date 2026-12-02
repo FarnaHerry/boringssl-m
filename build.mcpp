@@ -5,9 +5,9 @@
 // of the public headers and its class; this program renders it as the
 // package is built, into MCPP_OUT_DIR:
 //
-//   mwrap-boringssl/crypto.cppm   mcpplibs.mwrap.boringssl.crypto  (libcrypto's declarations)
-//   mwrap-boringssl/ssl.cppm      mcpplibs.mwrap.boringssl.ssl     (libssl's)
-//   mwrap-boringssl/macros.cppm   mcpplibs.mwrap.boringssl.macros  (constants and calls)
+//   mwrap-boringssl/crypto.cppm   farnaherry.mwrap.boringssl.crypto  (libcrypto's declarations)
+//   mwrap-boringssl/ssl.cppm      farnaherry.mwrap.boringssl.ssl     (libssl's)
+//   mwrap-boringssl/macros.cppm   farnaherry.mwrap.boringssl.macros  (constants and calls)
 //   mwrap-boringssl/constants_check.inc   every constant against its macro (tests/constants_test.cpp)
 //
 // src/openssl.cppm, the root module, re-exports the three. A file is
@@ -95,10 +95,10 @@ void includes(Text& out, const Record& record, std::string_view module) {
 
 std::string declarations(const Record& record, std::string_view module) {
     Text out = banner(record);
-    out << std::format("// mcpplibs.mwrap.boringssl.{} — the declarations of the {} headers,", module, module == "ssl" ? "libssl" : "libcrypto")
+    out << std::format("// farnaherry.mwrap.boringssl.{} — the declarations of the {} headers,", module, module == "ssl" ? "libssl" : "libcrypto")
         << "// the upstream globals by `using`, unchanged." << "module;" << "#include \"detail/prelude.hpp\"";
     includes(out, record, module);
-    out << "" << std::format("export module mcpplibs.mwrap.boringssl.{};", module) << "";
+    out << "" << std::format("export module farnaherry.mwrap.boringssl.{};", module) << "";
     for (auto line : deprecation) out << line;
     out << "";
     constexpr std::pair<std::string_view, std::string_view> kinds[] = {
@@ -118,13 +118,13 @@ std::string declarations(const Record& record, std::string_view module) {
     if (!adapted.empty()) {
         out << "// The headers' functions of internal linkage (`static inline`: every includer has its own, and"
             << std::format("// none can be exported), declared again under their names, forwarding to them ({}).", adapted.size())
-            << "export namespace mcpplibs::mwrap::boringssl {";
+            << "export namespace farnaherry::mwrap::boringssl {";
         for (const Fields* entry : adapted) {
             const auto& name = entry->at(1);
             const auto [declared, passed] = parameters(*entry, 3, "mwrap_boringssl_t");
             out << forwarding("mwrap_boringssl_t", entry->at(2), name, declared, std::format("::{}({})", name, passed));
         }
-        out << "}  // namespace mcpplibs::mwrap::boringssl";
+        out << "}  // namespace farnaherry::mwrap::boringssl";
     }
     return out.text;
 }
@@ -133,8 +133,8 @@ std::string macros(const Record& record) {
     const auto& constants = section(record, "constants");
     const auto& calls = section(record, "calls");
     Text out = banner(record);
-    out << "// mcpplibs.mwrap.boringssl.macros — BoringSSL's macros (a named module cannot export a macro), under their"
-        << "// original names in mcpplibs::mwrap::boringssl::macros: the constants as `inline constexpr` of the"
+    out << "// farnaherry.mwrap.boringssl.macros — BoringSSL's macros (a named module cannot export a macro), under their"
+        << "// original names in farnaherry::mwrap::boringssl::macros: the constants as `inline constexpr` of the"
         << "// expansion's type; the macros that expand to one call of a function as functions with that function's"
         << "// parameter and return types. The other macros stay macros: <mwrap/openssl/macros.hpp> (docs/usage.md)."
         << "module;" << "#include \"detail/prelude.hpp\"";
@@ -154,9 +154,9 @@ std::string macros(const Record& record) {
         << "#elif defined(__GNUC__)" << "#pragma GCC diagnostic pop" << "#endif" << "";
     for (const auto& entry : constants) out << "#undef " + entry.at(0);
     for (const auto& entry : calls) out << "#undef " + entry.at(0);
-    out << "" << "export module mcpplibs.mwrap.boringssl.macros;" << "";
+    out << "" << "export module farnaherry.mwrap.boringssl.macros;" << "";
     for (auto line : deprecation) out << line;
-    out << "" << "export namespace mcpplibs::mwrap::boringssl::macros {" << std::format("// constants ({})", constants.size());
+    out << "" << "export namespace farnaherry::mwrap::boringssl::macros {" << std::format("// constants ({})", constants.size());
     for (const auto& entry : constants)
         out.guarded(entry, 1, std::format("inline constexpr auto {0} = mwrap_boringssl_capture::value_{0};", entry.at(0)));
     out << std::format("// calls ({})", calls.size());
@@ -164,7 +164,7 @@ std::string macros(const Record& record) {
         const auto [declared, passed] = parameters(entry, 3, "mwrap_boringssl_t");
         out << forwarding("mwrap_boringssl_t", entry.at(2), entry.at(0), declared, std::format("mwrap_boringssl_capture::call_{}({})", entry.at(0), passed));
     }
-    out << "}  // namespace mcpplibs::mwrap::boringssl::macros";
+    out << "}  // namespace farnaherry::mwrap::boringssl::macros";
     return out.text;
 }
 
@@ -172,7 +172,7 @@ std::string macros(const Record& record) {
 std::string constants_check(const Record& record) {
     const auto& constants = section(record, "constants");
     Text out = banner(record);
-    out << "// Every constant of mcpplibs.mwrap.boringssl.macros against its macro: same type, same value. While a"
+    out << "// Every constant of farnaherry.mwrap.boringssl.macros against its macro: same type, same value. While a"
         << "// macro is defined it expands even inside a qualified name, so each is taken, then set aside."
         << "namespace raw {";
     for (const auto& entry : constants) out.guarded(entry, 1, std::format("inline constexpr auto value_{0} = {0};", entry.at(0)));
@@ -180,7 +180,7 @@ std::string constants_check(const Record& record) {
     for (const auto& entry : constants) out << "#undef " + entry.at(0);
     out << "";
     for (const auto& entry : constants)
-        out.guarded(entry, 1, std::format("static_assert(same(raw::value_{0}, mcpplibs::mwrap::boringssl::macros::{0}), \"{0}\");", entry.at(0)));
+        out.guarded(entry, 1, std::format("static_assert(same(raw::value_{0}, farnaherry::mwrap::boringssl::macros::{0}), \"{0}\");", entry.at(0)));
     out << std::format("inline constexpr int constants_compared = {};", constants.size());
     return out.text;
 }

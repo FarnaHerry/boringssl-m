@@ -5,9 +5,9 @@
 #   [headers]               header, module (crypto | ssl)
 #   [<module> <kind>]       name [, the condition it is declared under]: exported by `using`
 #   [adapted]               module, name, result, then parameter name and type, each: an inline
-#                           function of the headers, declared again in mcpplibs::mwrap::boringssl
+#                           function of the headers, declared again in farnaherry::mwrap::boringssl
 #   [not exported]          name, why
-#   [constants]             name [, condition]: in mcpplibs::mwrap::boringssl::macros, its value
+#   [constants]             name [, condition]: in farnaherry::mwrap::boringssl::macros, its value
 #   [calls]                 name, the function it calls, result, then parameter name and type, each
 #   [textual]               name, why it stays a macro (<mwrap/boringssl/macros.hpp>)
 [boringssl]

@@ -15,7 +15,7 @@ found is recorded in src/surface.tsv:
                  `static` (BoringSSL's `static ossl_inline`) have internal
                  linkage: a module cannot export them, so they are recorded
                  as `internal` and declared again, with the same name and
-                 signature, in mcpplibs::mwrap::boringssl, forwarding to the
+                 signature, in farnaherry::mwrap::boringssl, forwarding to the
                  header's function -- except the `ossl_check_*` helpers of the
                  type-generic stack macros, which are not API.
   macros         every macro the headers define, in one of four classes:
@@ -29,7 +29,7 @@ found is recorded in src/surface.tsv:
                  configuration switches, annotations, type-generic, variadic
                  or comma-list macros, macros that expand to declarations or
                  that use __FILE__/__LINE__ ...). Constants and calls are
-                 declared under their names in mcpplibs::mwrap::boringssl::macros;
+                 declared under their names in farnaherry::mwrap::boringssl::macros;
                  textual macros stay macros, in <mwrap/boringssl/macros.hpp>.
 
 Whether an expansion is a constant expression, and whether a call forwards
@@ -37,7 +37,7 @@ with the derived types, is decided by the compiler: candidates are compiled
 and the ones it rejects are recorded as textual with the diagnostic.
 
 build.mcpp writes the module sources from the record as the package is
-built: mcpplibs.mwrap.openssl.crypto, .ssl and .macros.
+built: farnaherry.mwrap.openssl.crypto, .ssl and .macros.
 """
 import argparse
 import glob
@@ -516,9 +516,9 @@ PREAMBLE = """\
 #   [headers]               header, module (crypto | ssl)
 #   [<module> <kind>]       name [, the condition it is declared under]: exported by `using`
 #   [adapted]               module, name, result, then parameter name and type, each: an inline
-#                           function of the headers, declared again in mcpplibs::mwrap::boringssl
+#                           function of the headers, declared again in farnaherry::mwrap::boringssl
 #   [not exported]          name, why
-#   [constants]             name [, condition]: in mcpplibs::mwrap::boringssl::macros, its value
+#   [constants]             name [, condition]: in farnaherry::mwrap::boringssl::macros, its value
 #   [calls]                 name, the function it calls, result, then parameter name and type, each
 #   [textual]               name, why it stays a macro (<mwrap/boringssl/macros.hpp>)
 """

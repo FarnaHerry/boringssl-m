@@ -12,27 +12,27 @@
 
 ## Modules
 
-- `import mcpplibs.mwrap.boringssl;`：重导出以下全部模块
-- `import mcpplibs.mwrap.boringssl.crypto;`：libcrypto — EVP/AEAD（`XChaCha20-Poly1305`）、X25519、Ed25519、ML-KEM-768、HKDF、HMAC、RAND、BIO、X509、PEM、ERR
-- `import mcpplibs.mwrap.boringssl.ssl;`：libssl — TLS 1.2/1.3、uTLS（GREASE、扩展重排、ALPS、证书压缩、ECH GREASE）、QUIC-TLS（`SSL_QUIC_METHOD`）
-- `import mcpplibs.mwrap.boringssl.macros;`：`TLS1_3_VERSION`、`SSL_MODE_*`、`SSL_VERIFY_*`、`SSL_ERROR_*`、`MLKEM768_*` 等（位于 `mcpplibs::mwrap::boringssl::macros`）
+- `import farnaherry.mwrap.boringssl;`：重导出以下全部模块
+- `import farnaherry.mwrap.boringssl.crypto;`：libcrypto — EVP/AEAD（`XChaCha20-Poly1305`）、X25519、Ed25519、ML-KEM-768、HKDF、HMAC、RAND、BIO、X509、PEM、ERR
+- `import farnaherry.mwrap.boringssl.ssl;`：libssl — TLS 1.2/1.3、uTLS（GREASE、扩展重排、ALPS、证书压缩、ECH GREASE）、QUIC-TLS（`SSL_QUIC_METHOD`）
+- `import farnaherry.mwrap.boringssl.macros;`：`TLS1_3_VERSION`、`SSL_MODE_*`、`SSL_VERIFY_*`、`SSL_ERROR_*`、`MLKEM768_*` 等（位于 `farnaherry::mwrap::boringssl::macros`）
 
 > More Modules API -> [模块与 API](docs/usage.md)
 
 ## 快速开始
 
 ```sh
-mcpp new boringssl-demo --template mcpplibs.mwrap.boringssl@0.20261105.0
+mcpp new boringssl-demo --template farnaherry.mwrap.boringssl@0.20261105.0
 cd boringssl-demo
 mcpp run
 ```
 
 ```toml
 [dependencies]
-mcpplibs.mwrap.boringssl = "0.20261105.0"
+farnaherry.mwrap.boringssl = "0.20261105.0"
 ```
 
-同一翻译单元同时 `#include <mwrap/boringssl/macros.hpp>` 与 `import mcpplibs.mwrap.boringssl;` 时，须将所有 `#include` 置于首个 `import` 之前。
+同一翻译单元同时 `#include <mwrap/boringssl/macros.hpp>` 与 `import farnaherry.mwrap.boringssl;` 时，须将所有 `#include` 置于首个 `import` 之前。
 
 ## 许可
 

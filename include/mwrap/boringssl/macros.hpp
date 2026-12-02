@@ -1,6 +1,6 @@
 // <mwrap/boringssl/macros.hpp> — raw BoringSSL preprocessor macros for callers
 // that need type-generic STACK_OF/LHASH_OF or conditional macros before
-// `import mcpplibs.mwrap.boringssl;`.
+// `import farnaherry.mwrap.boringssl;`.
 #ifndef MWRAP_BORINGSSL_MACROS_HPP
 #define MWRAP_BORINGSSL_MACROS_HPP
 

@@ -12,27 +12,27 @@ The upstream C API is preserved unchanged over `compat.boringssl` 0.20261105.0, 
 
 ## Modules
 
-- `import mcpplibs.mwrap.boringssl;`: everything below
-- `import mcpplibs.mwrap.boringssl.crypto;`: libcrypto — EVP/AEAD (`XChaCha20-Poly1305`), X25519, Ed25519, ML-KEM-768, HKDF, HMAC, RAND, BIO, X509, PEM, ERR
-- `import mcpplibs.mwrap.boringssl.ssl;`: libssl — TLS 1.2/1.3, uTLS (`SSL_CTX_set_grease_enabled`, `SSL_CTX_set_permute_extensions`, ALPS, cert compression, ECH GREASE), QUIC-TLS (`SSL_QUIC_METHOD`)
-- `import mcpplibs.mwrap.boringssl.macros;`: `TLS1_3_VERSION`, `SSL_MODE_*`, `SSL_VERIFY_*`, `SSL_ERROR_*`, `MLKEM768_*` … in `mcpplibs::mwrap::boringssl::macros`
+- `import farnaherry.mwrap.boringssl;`: everything below
+- `import farnaherry.mwrap.boringssl.crypto;`: libcrypto — EVP/AEAD (`XChaCha20-Poly1305`), X25519, Ed25519, ML-KEM-768, HKDF, HMAC, RAND, BIO, X509, PEM, ERR
+- `import farnaherry.mwrap.boringssl.ssl;`: libssl — TLS 1.2/1.3, uTLS (`SSL_CTX_set_grease_enabled`, `SSL_CTX_set_permute_extensions`, ALPS, cert compression, ECH GREASE), QUIC-TLS (`SSL_QUIC_METHOD`)
+- `import farnaherry.mwrap.boringssl.macros;`: `TLS1_3_VERSION`, `SSL_MODE_*`, `SSL_VERIFY_*`, `SSL_ERROR_*`, `MLKEM768_*` … in `farnaherry::mwrap::boringssl::macros`
 
 > More Modules API -> [Usage and API](docs/usage.md)
 
 ## Getting started
 
 ```sh
-mcpp new boringssl-demo --template mcpplibs.mwrap.boringssl@0.20261105.0
+mcpp new boringssl-demo --template farnaherry.mwrap.boringssl@0.20261105.0
 cd boringssl-demo
 mcpp run
 ```
 
 ```toml
 [dependencies]
-mcpplibs.mwrap.boringssl = "0.20261105.0"
+farnaherry.mwrap.boringssl = "0.20261105.0"
 ```
 
-When mixing `#include <mwrap/boringssl/macros.hpp>` with `import mcpplibs.mwrap.boringssl;`, place all `#include` directives before the first `import`.
+When mixing `#include <mwrap/boringssl/macros.hpp>` with `import farnaherry.mwrap.boringssl;`, place all `#include` directives before the first `import`.
 
 ## License
 
